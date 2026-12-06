@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Property {{ property['property_id'] }}</title>
+</head>
+<body>
+    <h1>Edit Property {{ property['property_id'] }}</h1>
+    <p>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        |
+        <a href="{{ url_for('accommodation_details', property_id=property['property_id']) }}">Cancel and return to property</a>
+    </p>
+
+    {% if errors %}
+        <div role="alert">
+            <p>Please correct the following:</p>
+            <ul>
+                {% for error in errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <p>Fields marked * are required.</p>
+
+    <form method="post" action="{{ url_for('edit_accommodation', property_id=property['property_id']) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <h2>Property details</h2>
+        <p>
+            <label for="property_name">Property name *</label><br>
+            <input id="property_name" name="property_name" type="text"
+                   value="{{ form.get('property_name', '') }}" required>
+        </p>
+        <p>
+            <label for="property_type">Property type *</label><br>
+            <input id="property_type" name="property_type" type="text"
+                   placeholder="For example, Apartment"
+                   value="{{ form.get('property_type', '') }}" required>
+        </p>
+        <p>
+            <label for="room_type">Room type</label><br>
+            <input id="room_type" name="room_type" type="text"
+                   placeholder="For example, Entire home/apt"
+                   value="{{ form.get('room_type', '') }}">
+        </p>
+
+        <h2>Location</h2>
+        <p>
+            <label for="address">Address *</label><br>
+            <input id="address" name="address" type="text"
+                   value="{{ form.get('address', '') }}" required>
+        </p>
+        <p>
+            <label for="locality">Town or locality *</label><br>
+            <input id="locality" name="locality" type="text"
+                   value="{{ form.get('locality', '') }}" required>
+        </p>
+        <p>
+            <label for="neighbourhood">Neighbourhood</label><br>
+            <input id="neighbourhood" name="neighbourhood" type="text"
+                   value="{{ form.get('neighbourhood', '') }}">
+        </p>
+
+        <h2>Rent and capacity</h2>
+        <p>
+            <label for="monthly_rent">Monthly rent (€)</label><br>
+            <input id="monthly_rent" name="monthly_rent" type="number"
+                   min="0" step="0.01"
+                   value="{{ form.get('monthly_rent', '') }}">
+            <br><small>Leave blank if unknown.</small>
+        </p>
+        <p>
+            <label for="bedrooms">Bedrooms</label><br>
+            <input id="bedrooms" name="bedrooms" type="number"
+                   min="0" step="1"
+                   value="{{ form.get('bedrooms', '') }}">
+        </p>
+        <p>
+            <label for="max_occupants">Maximum occupants</label><br>
+            <input id="max_occupants" name="max_occupants" type="number"
+                   min="1" step="1"
+                   value="{{ form.get('max_occupants', '') }}">
+            <br><small>Leave blank if unknown.</small>
+        </p>
+
+        <h2>Accessibility and availability</h2>
+        <p>
+            <label for="accessibility_info">Accessibility information</label><br>
+            <textarea id="accessibility_info" name="accessibility_info"
+                      rows="4" cols="40">{{ form.get('accessibility_info', '') }}</textarea>
+        </p>
+        <p>
+            <label for="availability_status">Availability status *</label><br>
+            <select id="availability_status" name="availability_status" required>
+                {% for value, label in availability_statuses %}
+                    <option value="{{ value }}"
+                            {% if value == form.get('availability_status', 'unknown') %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <button type="submit">Save changes</button>
+    </form>
+</body>
+</html>

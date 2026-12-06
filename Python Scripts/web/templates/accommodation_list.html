@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>View Accommodation</title>
+</head>
+<body>
+    <h1>Accommodation</h1>
+    <p>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        |
+        <a href="{{ url_for('add_accommodation') }}">Add accommodation</a>
+    </p>
+
+    <form method="get" action="{{ url_for('view_accommodation') }}">
+        <label for="status">Availability</label>
+        <select id="status" name="status">
+            {% for value, label in status_options %}
+                <option value="{{ value }}" {% if value == selected_status %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+        <button type="submit">Apply filter</button>
+    </form>
+
+    {% if properties %}
+        <p>{{ total }} matching properties. Page {{ page }} of {{ total_pages }}.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Property ID</th>
+                    <th scope="col">Property name</th>
+                    <th scope="col">Location</th>
+                    <th scope="col">Monthly rent</th>
+                    <th scope="col">Maximum occupants</th>
+                    <th scope="col">Availability</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for property in properties %}
+                    <tr>
+                        <td>{{ property['property_id'] }}</td>
+                        <td>{{ property['property_name'] }}</td>
+                        <td>{{ property['locality'] }}</td>
+                        <td>
+                            {% if property['monthly_rent_cents'] is not none %}
+                                €{{ property['monthly_rent_cents'] // 100 }}.{{ '%02d'|format(property['monthly_rent_cents'] % 100) }}
+                            {% else %}
+                                Not provided
+                            {% endif %}
+                        </td>
+                        <td>{{ property['max_occupants'] if property['max_occupants'] is not none else 'Not provided' }}</td>
+                        <td>{{ property['availability_status']|capitalize }}</td>
+                        <td>
+                            <a href="{{ url_for('accommodation_details', property_id=property['property_id']) }}">
+                                View property {{ property['property_id'] }}
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <nav aria-label="Accommodation pages">
+            {% if page > 1 %}
+                <a href="{{ url_for('view_accommodation', status=selected_status, page=page-1) }}">Previous page</a>
+            {% endif %}
+            {% if page < total_pages %}
+                <a href="{{ url_for('view_accommodation', status=selected_status, page=page+1) }}">Next page</a>
+            {% endif %}
+        </nav>
+    {% else %}
+        <p>No properties match the selected availability filter.</p>
+    {% endif %}
+</body>
+</html>

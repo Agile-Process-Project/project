@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Case {{ case['case_id'] }}</title>
+</head>
+<body>
+    <h1>Case {{ case['case_id'] }}</h1>
+
+    <p>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        |
+        <a href="{{ url_for('create_case') }}">Create another case</a>
+        |
+        <a href="{{ url_for('edit_case', case_id=case['case_id']) }}">
+            Edit Case
+        </a>
+    </p>
+
+    <h2>Applicant details</h2>
+
+    <p><strong>Name:</strong> {{ case['applicant_name'] }}</p>
+    <p><strong>Email:</strong> {{ case['applicant_email'] }}</p>
+    <p><strong>Phone:</strong> {{ case['applicant_phone'] or 'Not provided' }}</p>
+
+    <h2>Accommodation requirements</h2>
+
+    <p><strong>Household size:</strong> {{ case['household_size'] }}</p>
+    <p>
+        <strong>Monthly budget:</strong>
+        €{{ "%.2f"|format(case['monthly_budget_cents'] / 100) }}
+    </p>
+    <p><strong>Minimum bedrooms:</strong> {{ case['minimum_bedrooms'] }}</p>
+    <p><strong>Location:</strong> {{ case['required_locality'] }}</p>
+    <p>
+        <strong>Accessible accommodation required:</strong>
+        {{ 'Yes' if case['accessibility_required'] else 'No' }}
+    </p>
+    <p>
+        <strong>Accessibility details:</strong>
+        {{ case['accessibility_details'] or 'None provided' }}
+    </p>
+
+    <h2>Optional preferences</h2>
+
+    <p>
+        <strong>Property type:</strong>
+        {{ case['preferred_property_type'] or 'No preference' }}
+    </p>
+    <p>
+        <strong>Parking preferred:</strong>
+        {{ 'Yes' if case['parking_preferred'] else 'No' }}
+    </p>
+    <p>
+        <strong>Kitchen facilities preferred:</strong>
+        {{ 'Yes' if case['kitchen_preferred'] else 'No' }}
+    </p>
+
+    <h2>Case tracking</h2>
+
+    <p><strong>Status:</strong> {{ case['case_status'] }}</p>
+    <p><strong>Created:</strong> {{ case['created_at'] }} UTC</p>
+    {% if case['updated_at'] %}
+    <p>
+        <strong>Last updated:</strong>
+        {{ case['updated_at'] }} UTC
+    </p>
+    {% endif %}
+    <section>
+        <h2>Manage case status</h2>
+
+        <p>Current status: <strong>{{ case["case_status"] }}</strong></p>
+
+        {% if status_error %}
+            <p role="alert">{{ status_error }}</p>
+        {% endif %}
+
+        <form method="post"
+              action="{{ url_for('case_details', case_id=case['case_id']) }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label for="case_status">Case status</label>
+
+            <select id="case_status" name="case_status" required>
+                {% for status in case_statuses %}
+                    <option value="{{ status }}"
+                            {% if status == case["case_status"] %}selected{% endif %}>
+                        {{ status }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Save status</button>
+        </form>
+    </section>
+</body>
+</html>

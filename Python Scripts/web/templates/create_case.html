@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create Case</title>
+</head>
+<body>
+    <h1>Create Case</h1>
+
+    <p>
+        <a href="{{ url_for('dashboard') }}">Back to dashboard</a>
+    </p>
+
+    {% if errors %}
+        <div role="alert">
+            <p>Please correct these problems:</p>
+            <ul>
+                {% for error in errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('create_case') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <fieldset>
+            <legend>Applicant details</legend>
+
+            <p>
+                <label for="applicant_name">Full name *</label><br>
+                <input
+                    id="applicant_name"
+                    name="applicant_name"
+                    value="{{ form.get('applicant_name', '') }}"
+                    required
+                >
+            </p>
+
+            <p>
+                <label for="applicant_email">Email *</label><br>
+                <input
+                    type="email"
+                    id="applicant_email"
+                    name="applicant_email"
+                    value="{{ form.get('applicant_email', '') }}"
+                    required
+                >
+            </p>
+
+            <p>
+                <label for="applicant_phone">Phone</label><br>
+                <input
+                    type="tel"
+                    id="applicant_phone"
+                    name="applicant_phone"
+                    value="{{ form.get('applicant_phone', '') }}"
+                >
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>Accommodation requirements</legend>
+
+            <p>
+                <label for="household_size">Household size *</label><br>
+                <input
+                    type="number"
+                    id="household_size"
+                    name="household_size"
+                    min="1"
+                    step="1"
+                    value="{{ form.get('household_size', '') }}"
+                    required
+                >
+            </p>
+
+            <p>
+                <label for="monthly_budget">
+                    Maximum monthly budget (€) *
+                </label><br>
+                <input
+                    type="number"
+                    id="monthly_budget"
+                    name="monthly_budget"
+                    min="0"
+                    step="0.01"
+                    value="{{ form.get('monthly_budget', '') }}"
+                    required
+                >
+            </p>
+
+            <p>
+                <label for="minimum_bedrooms">Minimum bedrooms *</label><br>
+                <input
+                    type="number"
+                    id="minimum_bedrooms"
+                    name="minimum_bedrooms"
+                    min="0"
+                    step="1"
+                    value="{{ form.get('minimum_bedrooms', '') }}"
+                    required
+                >
+            </p>
+
+            <p>
+                <label for="required_locality">Required location *</label><br>
+                <input
+                    id="required_locality"
+                    name="required_locality"
+                    value="{{ form.get('required_locality', '') }}"
+                    required
+                >
+            </p>
+
+            <p>
+                <label>
+                    <input
+                        type="checkbox"
+                        name="accessibility_required"
+                        value="1"
+                        {% if form.get('accessibility_required') == '1' %}
+                            checked
+                        {% endif %}
+                    >
+                    Accessible accommodation required
+                </label>
+            </p>
+
+            <p>
+                <label for="accessibility_details">
+                    Describe any accessibility requirements
+                </label><br>
+                <textarea
+                    id="accessibility_details"
+                    name="accessibility_details"
+                    rows="3"
+                >{{ form.get('accessibility_details', '') }}</textarea>
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>Optional preferences</legend>
+
+            <p>
+                <label for="preferred_property_type">
+                    Preferred property type
+                </label><br>
+                <input
+                    id="preferred_property_type"
+                    name="preferred_property_type"
+                    placeholder="For example, apartment"
+                    value="{{ form.get('preferred_property_type', '') }}"
+                >
+            </p>
+
+            <p>
+                <label>
+                    <input
+                        type="checkbox"
+                        name="parking_preferred"
+                        value="1"
+                        {% if form.get('parking_preferred') == '1' %}
+                            checked
+                        {% endif %}
+                    >
+                    Parking preferred
+                </label>
+            </p>
+
+            <p>
+                <label>
+                    <input
+                        type="checkbox"
+                        name="kitchen_preferred"
+                        value="1"
+                        {% if form.get('kitchen_preferred') == '1' %}
+                            checked
+                        {% endif %}
+                    >
+                    Kitchen facilities preferred
+                </label>
+            </p>
+        </fieldset>
+
+        <p><button type="submit">Save case</button></p>
+    </form>
+</body>
+</html>

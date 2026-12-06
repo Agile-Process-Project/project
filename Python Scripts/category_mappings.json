@@ -1,0 +1,47 @@
+{
+    "property_type": {
+        "Aparthotel": 1,
+        "Apartment": 2,
+        "Barn": 3,
+        "Bed and breakfast": 4,
+        "Boat": 5,
+        "Boutique hotel": 6,
+        "Bungalow": 7,
+        "Cabin": 8,
+        "Camper/RV": 9,
+        "Casa particular (Cuba)": 10,
+        "Castle": 11,
+        "Chalet": 12,
+        "Condominium": 13,
+        "Cottage": 14,
+        "Earth house": 15,
+        "Farm stay": 16,
+        "Guest suite": 17,
+        "Guesthouse": 18,
+        "Hostel": 19,
+        "Hotel": 20,
+        "House": 21,
+        "Hut": 22,
+        "Igloo": 23,
+        "Lighthouse": 24,
+        "Loft": 25,
+        "Other": 26,
+        "Serviced apartment": 27,
+        "Tiny house": 28,
+        "Tipi": 29,
+        "Townhouse": 30,
+        "Villa": 31
+    },
+    "room_type": {
+        "Entire home/apt": 1,
+        "Private room": 2,
+        "Shared room": 3
+    },
+    "bed_type": {
+        "Airbed": 1,
+        "Couch": 2,
+        "Futon": 3,
+        "Pull-out Sofa": 4,
+        "Real Bed": 5
+    }
+}

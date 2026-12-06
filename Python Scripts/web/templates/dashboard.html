@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Dashboard</title>
+</head>
+<body>
+    <h1>Case Dashboard</h1>
+    <p>Welcome, {{ username }}.</p>
+
+    <form method="post" action="{{ url_for('logout') }}">
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+        <button type="submit">Log out</button>
+    </form>
+
+    <p>
+        <a href="{{ url_for('create_case') }}">Create case</a>
+    </p>
+
+    <p>
+        <a href="{{ url_for('add_accommodation') }}">
+            Add accommodation
+        </a>
+    </p>
+
+    <p>
+    <a href="{{ url_for('view_accommodation') }}">
+        View accommodation
+    </a>
+</p>
+
+    <h2>Cases</h2>
+
+    {% if cases %}
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Case ID</th>
+                    <th scope="col">Applicant</th>
+                    <th scope="col"> Status</th>
+                    <th scope="col">Last updated</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for case in cases %}
+                    <tr>
+                        <td>{{ case["case_id"] }}</td>
+                        <td>{{ case["applicant_name"] }}</td>
+                        <td>{{ case["case_status"] }}</td>
+                        <td>{{ case["updated_at"] or "Not updated yet" }}</td>
+                        <td>
+                            <a href="{{ url_for('case_details', case_id=case['case_id']) }}">
+                                View case {{ case["case_id"] }}
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No cases have been created yet.</p>
+    {% endif %}
+</body>
+</html>

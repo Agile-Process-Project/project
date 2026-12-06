@@ -4,3 +4,32 @@ __pycache__/
 cleaning_output/
 docker_output/
 cleaning/output/
+
+# Python environments and generated files
+.venv/
+**/.venv/
+.idea/
+**/.idea/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# HomeMatch database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated recommendation outputs
+Python Scripts/airbnb_recommendations.csv
+
+# Flask application instance data
+**/instance/
+
+# Secret keys
+*.key
+
+# Generated Sprint 2 datasets
+Python Scripts/listings_cleaned_encoded.csv
+Python Scripts/listings_clustered.csv
+Python Scripts/listings_with_suitability.csv
+Python Scripts/airbnb_recommendations.csv
