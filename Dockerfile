@@ -1,3 +1,4 @@
+
 FROM python:3.11-slim
 
 WORKDIR /app
@@ -10,6 +11,7 @@ RUN python -m pip install --no-cache-dir -r cleaning/requirements.txt
 
 COPY cleaning/ cleaning/
 COPY tests/ tests/
+COPY ["Python Scripts/availability_rules.py", "Python Scripts/availability_rules.py"]
 
 RUN python -m unittest discover -s tests -v
 

@@ -1,3 +1,4 @@
+
 .git
 .github
 .venv
@@ -6,4 +7,7 @@
 cleaning_output
 cleaning/output
 Data/From Kaggle
-Python Scripts
+
+# Exclude Python Scripts except the availability module needed by tests
+Python Scripts/*
+!Python Scripts/availability_rules.py
